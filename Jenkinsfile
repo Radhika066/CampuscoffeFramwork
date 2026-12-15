@@ -109,7 +109,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/Radhika066/CampusCoffee.git'
+                 url: 'https://github.com/Radhika066/CampuscoffeFramwork.git
             }
         }
 
