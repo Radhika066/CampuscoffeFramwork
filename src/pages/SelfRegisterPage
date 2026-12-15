@@ -1,0 +1,25 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://www.camposcoffee.com/');
+  await page.getByRole('dialog', { name: 'Cookies' }).getByRole('button', { name: 'Close' }).click();
+  await page.getByRole('button', { name: 'Close' }).click();
+  await page.getByRole('link', { name: 'My Account' }).click();
+  await page.locator('c-d2c_campos-login input[type="text"]').click();
+  await page.getByRole('link', { name: 'Create an Account' }).click();
+  await page.getByRole('link', { name: 'Create an Account' }).click();
+  await page.getByRole('textbox').first().click();
+  await page.getByRole('textbox').first().fill('pooja');
+  await page.getByRole('textbox').nth(1).click();
+  await page.getByRole('textbox').nth(1).fill('yadhav');
+  await page.getByRole('textbox').nth(2).click();
+  await page.getByRole('textbox').nth(2).fill('poojayadhav@gmail.com');
+  await page.getByRole('textbox', { name: 'Password must contain at' }).first().click();
+  await page.getByRole('textbox', { name: 'Password must contain at' }).first().fill('Test@123');
+  await page.getByRole('textbox', { name: 'Password must contain at' }).nth(1).click();
+  await page.getByRole('textbox', { name: 'Password must contain at' }).nth(1).fill('Test@123');
+  await page.getByRole('button', { name: 'Register' }).click();
+  await page.goto('https://www.camposcoffee.com/vforcesite/secur/frontdoor.jsp?allp=1&appkp=1&apv=1&cshc=C00000Ec3hZj0000071sUA&refURL=https%3A%2F%2Fwww.camposcoffee.com%2Fvforcesite%2Fsecur%2Ffrontdoor.jsp&retURL=%2Fvforcesite%2Fapex%2FCommunitiesLanding&sid=00D5j0000071sUA%21AQEAQAl5Y7U3gp0bv3YoXPP_3ttDlZU_DrCZn29jmrExSFlBExkF6m1fvtyxW22Qy9wcLsPbRmnhjGYelzjFhDYHGYyA0VD9&untethered=');
+  await page.goto('https://www.camposcoffee.com/vforcesite/apex/CommunitiesLanding');
+  await page.goto('https://www.camposcoffee.com/');
+});
